@@ -1,0 +1,28 @@
+# TASKS.md — Phased Execution Checklist (v2.3)
+*(Aligned 1-to-1 with `SKILL.md` Phases 0–4. Execute ONE phase per session, update `HANDOFF.md`, and reset context between phases.)*
+
+## Phase 0: Rapid Scope & Budget Lock
+- [ ] Run preflight check (`python3 <skill-dir>/scripts/verify_setup.py --mode a|b`) and confirm zero-overage Ultra settings.
+- [ ] Lock Mode (A vs B), art direction, core loop, 2 explicit non-goals, and target FPS/bundle budget.
+
+## Phase 1: Architecture, Bible & Pipeline Lock
+- [ ] Lock `SPEC.md` (Style anchor, 2D lane map, 2D vertical cross-section, asset budgets).
+- [ ] Configure Pass-0 color management (Linear Rec. 709 + AgX/ACES + HDR buffer) and `PlatformBridge` / pure headless sim split.
+- [ ] Bootstrap engine scaffold (e.g., Vite/TS + `three-kits` for Mode A; `cli-anything-godot --json` for Godot).
+
+## Phase 2: Playable Graybox Gate
+- [ ] Build untextured 3D/2D blockout with working movement, collision, camera, and start->play->restart loop.
+- [ ] Sign off all 4 **Phase 2 Gate** criteria in `SPEC.md` (flow, sightlines, scale, `144Hz`-safe fixed-step).
+- [ ] *(Mode B)* Capture 12–20 graybox POI screenshots and generate Nano Banana 3 style overpaints.
+
+## Phase 3: Asset Production & 4-Pass Look-Dev
+- [ ] *(Mode B)* Generate scale-locked transparent PNGs (`characters_split/` & `props/`), run `trellis2_ultra_colab.ipynb`, and disconnect Colab runtime (**Cell 7**).
+- [ ] *(Mode B)* Build modular hard-surface weapons & run headless Blender QA (`blender --background --factory-startup --python <skill-dir>/scripts/blender_inspect_glb.py -- <file.glb> --out report.json --strict`), plus 8-angle render QA (`glb-qa.py preview` if available).
+- [ ] **Pass 1 (Surface):** Apply procedural wear/ORM maps, normal maps, and spatially masked roughness contrast.
+- [ ] **Pass 2 (Lighting):** Wire 1 primary directional key light + IBL fill, soft contact shadows, crevice AO, thin translucency, and tiered reflections.
+- [ ] **Pass 3 (Atmosphere & Sliders):** Wire horizon-matched fog (dual fog on Godot 4.8 / UE 5.9 exteriors), selective HDR bloom, optional motion-blur toggle (default OFF), and Designer-First live tuning sliders.
+
+## Phase 4: Verification, Performance Gate & Clean Handoff
+- [ ] Run 1-second moving multi-frame burst check (zero shadow acne, z-fighting, SSR pop, or blown-out bloom).
+- [ ] Profile & verify sustained `>= 60 FPS` (`<= 16.6 ms`): run `cli-anything-unrealinsights --json analyze summary` (UE Windows), `cli-anything-renderdoc --json actions summary` (`.rdc` frame audit), or `cli-anything-godot --json export build` (Godot), or portal size/DPR=1 checks (Mode A).
+- [ ] Run 2–5 min narrated playtest critic pass (max 3 polish rounds) and update `HANDOFF.md`.

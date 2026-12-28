@@ -1,0 +1,42 @@
+# SPEC.md — Static Architecture & Visual Bible Contract (v2.3)
+
+## 1. High-Concept & Non-Goals
+- **Pitch (1 Sentence):** {{ONE_LINE_PITCH}}
+- **Core Gameplay Loop:** {{CORE_LOOP}}
+- **Explicit Non-Goals (Out of Scope for Vertical Slice):**
+  1. {{NON_GOAL_1}}
+  2. {{NON_GOAL_2}}
+
+## 2. Engine, Platform & Performance Contract
+- **Runtime Engine:** {{ENGINE_VERSION}}
+- **Target Frame Rate:** `>= 60 FPS` (`<= 16.6 ms` frame time) on {{TARGET_SPEC}}
+- **Asset / Download Budget:** {{DOWNLOAD_OR_VRAM_CAP}}
+- **Hosting / Distribution:** {{HOSTING_OR_PORTAL}} (e.g., Cloudflare Workers Static Assets + R2 / Steam / CrazyGames)
+
+## 3. Pass-0 Color & Rendering Pipeline Lock
+- **Working Space:** Linear Rec. 709
+- **Display Transform:** AgX *(or ACES Filmic)* — locked BEFORE lighting
+- **HDR Framebuffer:** Enabled (`HalfFloatType` / WebGPU `RenderPipeline` / Native HDR)
+- **Selective Bloom Strategy:** Emissive-only (WebGPU MRT or HDR luminance `> 1.0`)
+- **Atmosphere & Reflections Tier:** {{TIER_A_WEB_MOBILE_OR_TIER_B_DESKTOP}}
+- **Motion Blur Policy:** Optional user toggle, default OFF
+
+## 4. Phase 2 Gate: Playable Graybox Sign-Off Criteria
+Before generating final assets or look-dev passes, verify all 4 checks on untextured blockout geometry:
+1. **Entry Friction:** Player lands in active gameplay in `<= 1` click (`< 10s` first hook).
+2. **Core Loop:** Start → Play → Win/Lose → Instant Restart works with zero soft-locks.
+3. **Controls & Scale:** Mouse/keyboard and mobile touch feel responsive; sightlines and elevations read cleanly.
+4. **Simulation Hygiene:** Clamped fixed-step `dt <= 0.05s` (`144Hz`-safe), zero-GC pools, unit tests green.
+
+## 5. Spatial Design & "The Bible" Anchors (Mode B)
+- **Style Anchor Image:** `bible/01_style_anchor.png`
+- **2D Top-Down Tactical Map:** `bible/02_topdown_layout.png`
+- **2D Vertical Cross-Section:** `bible/03_vertical_slice.png`
+- **POI Overpaint Renders (12–20 shots):** `bible/04_poi_overpaints/`
+
+## 6. Asset Manifest & Poly/Texture Budgets
+| Asset ID | Category | Source Pipeline | Poly Budget | Texture Budget | Notes / Sub-Parts |
+|---|---|---|---|---|---|
+| `char_hero` | Organic Split-Part | Nano Banana 3 -> Colab TRELLIS.2-4B -> Headless Blender QA (`--factory-startup`) | `<= 150k` pre-retopo / `<= 40k` runtime | 2K–4K ORM | Separate: helmet, torso_harness, arms, pants, boots |
+| `wpn_primary` | Hard-Surface Modular | Headless Blender 5.1+ (`cli-anything-blender` / `bpy`) | `<= 20k` | 2K ORM | Pivoted sub-parts: slide, bolt, mag, trigger |
+| `prop_env_01` | Environment Prop | Nano Banana 3 -> Colab TRELLIS.2-4B -> Headless Blender QA | `<= 75k` pre-retopo / `<= 15k` runtime | 1K–2K ORM | Pre-cut transparent PNG (`skip_bg_removal=true`) |

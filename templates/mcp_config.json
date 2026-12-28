@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "unreal-mcp": {
+      "serverUrl": "http://127.0.0.1:8000/mcp"
+    },
+    "trellis2-colab": {
+      "command": "python3",
+      "args": [
+        "/REPLACE/WITH/ABSOLUTE/PATH/TO/game-forge-architect/scripts/trellis2_mcp_bridge.py"
+      ],
+      "env": {
+        "TRELLIS_API_URL": "https://REPLACE-WITH-TRYCLOUDFLARE-URL.trycloudflare.com",
+        "TRELLIS_API_KEY": "REPLACE-WITH-YOUR-32-CHAR-SECRET",
+        "TRELLIS_OUTPUT_DIR": "/REPLACE/WITH/ABSOLUTE/PATH/TO/YOUR_GAME/assets/3d/trellis",
+        "TRELLIS_DEFAULT_PRESET": "env_prop"
+      }
+    }
+  }
+}

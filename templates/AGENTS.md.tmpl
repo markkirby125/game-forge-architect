@@ -1,0 +1,53 @@
+# AGENTS.md — Universal Game Project Guardrails (v2.3)
+*(Mirror or symlink to `CLAUDE.md` / `GEMINI.md` if needed.)*
+
+## Project Identity
+- **Game Title:** {{GAME_TITLE}}
+- **Mode & Engine:** {{ENGINE_STACK}} (e.g., Unreal Engine 5.9 / Godot 4.8 / Three.js r183+ WebGPU + Headless Blender 5.1+)
+- **Art Direction:** {{ART_DIRECTION}} (Photorealistic PBR / Stylized PBR / 2D Pixel-Vector)
+- **Target Budget:** `>= 60 FPS` on {{TARGET_HARDWARE}} | Bundle/VRAM Cap: {{SIZE_CAP}}
+
+## Hard Invariants (Never Violate)
+1. **Zero Extra Paid APIs:** Use Google AI Ultra 20x tools (Antigravity, Gemini,
+   Jules, Nano Banana 3, Colab TRELLIS.2-4B, Flow/Omni, Lyria, Gemini Notebook)
+   and free local/OSS software exclusively. Never add paid third-party SDKs or
+   ask for Claude/OpenAI/Tripo/Kling/ElevenLabs/Vercel/ngrok keys.
+2. **CLI-Anything Headless-First Rule (NO Blender MCP):**
+   - Control Blender headlessly via `cli-anything-blender --json` or direct
+     `blender --background --factory-startup --python <script.py>` scripts.
+     NEVER configure or invoke any Blender MCP server.
+   - Control Godot 4.x projects, `.tscn` scenes, GDScript checks, and exports
+     via `cli-anything-godot --json`.
+   - Run UE `.utrace` profiling via `cli-anything-unrealinsights --json`
+     (Windows) and GPU frame audits via `cli-anything-renderdoc --json`.
+3. **Graybox-Before-Graphics:** Do not generate final textures, high-poly meshes,
+   or volumetric lighting until **Phase 2 (Playable Graybox Gate)** in `SPEC.md`
+   and `TASKS.md` is signed off.
+4. **Pass-0 Color & HDR Lock:** Lock Linear Rec. 709 working space, AgX (or ACES
+   Filmic) tone mapping, HDR framebuffer, texture color-space tags (`sRGB`
+   albedo/emissive; linear normal/ORM), and mesh UVs/tangents BEFORE tuning lights.
+5. **Engine & Automation Safety:**
+   - **Unreal 5.9 MCP:** Default endpoint `http://127.0.0.1:8000/mcp`; tool calls
+     execute one at a time on the game thread — NEVER dispatch overlapping
+     parallel writes to one Editor instance.
+   - **Three.js r183+ WebGPU:** Use `THREE.RenderPipeline` + TSL (never mix
+     `EffectComposer`). Reuse workspace shared kits (e.g., `games/_shared/opengame-kits`)
+     before writing duplicate VFX/collision/feel helpers.
+   - **Godot 4.8:** Never rely on editor preview sun/environment; query
+     `RenderingServer.get_current_rendering_method()` at runtime; pair finite
+     volumetric fog with distant non-volumetric fog.
+   - **Blender 5.1+:** Keep working space Linear Rec. 709; never bake view transforms
+     into albedo; inspect all `.glb` assets headlessly (`blender_inspect_glb.py --strict`)
+     before engine import.
+   - **TRELLIS.2-4B:** Pass pre-cut Nano Banana 3 transparent PNGs (`skip_bg_removal=true`),
+     map `1536` -> `1536_cascade`, and keep `decimation_target >= 55000` (avoid Issue #84).
+6. **Split-Part Characters & Modular Weapons:** Never fuse clothed/geared
+   characters into one mesh; build mechanical weapons with discrete pivoted parts.
+7. **Designer-First Sliders:** Expose live tuning sliders (Inspector or collapsible
+   `lil-gui` drawer toggled with `` ` ``) for lighting, fog, bloom, exposure, and gameplay feel.
+8. **Scoped Session Discipline:** Read ONLY `SPEC.md`, the current phase in
+   `TASKS.md`, and `HANDOFF.md`. Complete one phase per session, update
+   `HANDOFF.md` (`< 150` lines), and start a fresh context for the next phase.
+9. **Verification Gate:** Run tests, check `>= 60 FPS` (`<= 16.6 ms`), and verify
+   a 1-second moving multi-frame burst (+ Insights/RenderDoc check on desktop)
+   before checking off any visual task.

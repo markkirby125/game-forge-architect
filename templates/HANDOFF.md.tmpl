@@ -1,0 +1,24 @@
+# HANDOFF.md — Session State Transfer (Keep Under 150 Lines)
+
+## Current Status
+- **Completed Phase:** Phase {{N}}
+- **Next Phase to Start (Fresh Context):** Phase {{N+1}}
+- **Last Verified FPS / Frame Time:** {{FPS}} FPS ({{MS}} ms) on {{HARDWARE}}
+- **Last Trace / GPU Audit:** {{INSIGHTS_OR_RENDERDOC_SUMMARY_OR_NA}}
+- **Colab Runtime Status:** Disconnected (0 CCU burn) / Active
+
+## Locked Decisions + WHY (Do Not Revert Without User Approval)
+- **Color Pipeline:** Linear Rec. 709 + AgX + HDR buffer locked in Pass 0 to prevent tone-mapping rework.
+- **Headless CLI Suite:** Blender via `cli-anything-blender` + `bpy` (NO Blender MCP); Godot via `cli-anything-godot`; profiling via `cli-anything-unrealinsights` / `cli-anything-renderdoc`.
+- **Decision 3:** {{DECISION}} — *Why:* {{REASON}}
+
+## Files Touched & Verified Artifacts
+- `{{PATH_1}}` — {{SUMMARY}}
+- `{{PATH_2}}` — {{SUMMARY}}
+
+## Known Issues / Open Critic Tickets (Max 3-Round Cap)
+- [ ] `[00:00]` {{DEFECT}} -> {{TARGET_FILE_OR_ACTOR}} -> {{PLANNED_FIX}}
+
+## Exact First Command for Next Session
+1. Read `AGENTS.md`, `SPEC.md`, this `HANDOFF.md`, and the next phase block in `TASKS.md`.
+2. Execute: {{NEXT_ACTION}}
